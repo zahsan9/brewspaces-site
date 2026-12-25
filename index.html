@@ -4,59 +4,136 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>brew. · Find your third space</title>
-  <meta name="description" content="brew. helps you find cafés worth staying in. Coming soon to iPhone and Android." />
+  <meta name="description" content="brew. helps you find cafés worth staying in. Build your mug, put it on the shelf, and hear first when we launch." />
   <meta property="og:title" content="brew. · Find your third space" />
-  <meta property="og:description" content="Find cafés worth staying in. Coming soon to iPhone and Android." />
+  <meta property="og:description" content="Build your mug and put it on the shelf. Coming soon to iPhone and Android." />
   <meta property="og:url" content="https://brewspaces.com/" />
   <meta name="theme-color" content="#3B2418" />
   <link rel="icon" type="image/png" href="assets/mug-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Maven+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Flat colors from the app (react/src/index.css). No gradients, glows or shadows. */
+    /* Flat colors from the app. No gradients, glows or shadows. */
     :root{
-      --roast:#3B2418; --cream:#F8E6C4;
-      --cream-dim:rgba(248,230,196,.62); --cream-line:rgba(248,230,196,.16);
-      --display:'Momo Trust Display',-apple-system,'Helvetica Neue',sans-serif;
+      --roast:#3B2418; --roast-2:#4A2E20; --cream:#F8E6C4; --ink:#2A180F;
+      --cream-dim:rgba(248,230,196,.66); --cream-line:rgba(248,230,196,.14);
+      --ink-dim:rgba(42,24,15,.58); --ink-line:rgba(42,24,15,.14);
+      --blue:#93C5E5;
       --body:'Maven Pro',-apple-system,'Helvetica Neue',sans-serif;
+      --ease:cubic-bezier(.22,1,.36,1);
     }
     *{box-sizing:border-box;margin:0;padding:0}
-    html,body{height:100%}
-    body{background:var(--roast);color:var(--cream);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+    html,body{min-height:100%}
+    body{background:var(--roast);color:var(--cream);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
     a{color:inherit}
-    a:focus-visible{outline:1.5px solid var(--cream);outline-offset:4px}
+    button,input{font:inherit;color:inherit}
+    :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
-    .page{flex:1;width:min(640px,100% - 48px);margin:0 auto;display:flex;flex-direction:column}
-    header{padding:28px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--cream-dim)}
-    header img{width:26px;height:auto}
-    header a{text-decoration:none}
+    /* ── Shelves (background) ─────────────────────────────────────── */
+    .shelves{position:fixed;inset:0;z-index:0;display:grid;grid-template-rows:repeat(4,1fr);pointer-events:none;overflow:hidden}
+    .shelf{position:relative;display:flex;align-items:flex-end;border-bottom:5px solid var(--roast-2)}
+    .shelf-track{display:flex;align-items:flex-end;gap:clamp(28px,4vw,56px);width:max-content;padding-right:clamp(28px,4vw,56px);animation:drift var(--dur,120s) linear infinite}
+    .shelf:nth-child(even) .shelf-track{animation-direction:reverse}
+    @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .shelf .mug{opacity:.34}
+    .shelf .mug.is-you{opacity:1}
+    .you-tag{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);background:var(--cream);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap}
+
+    /* ── Mug rendering (same layering as the app's builder) ───────── */
+    .mug{position:relative;flex:none;display:flex;align-items:flex-end;justify-content:center}
+    .mug-art{position:relative;display:block}
+    .mug-fill{position:absolute;z-index:0;border-radius:50%}
+    .mug-body{position:absolute;inset:0;z-index:1;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+    .mug-x{position:absolute;z-index:2;height:auto;pointer-events:none;user-select:none}
+    .mug-x.whip{transform:translate(-50%,-78%)}
+    .mug-x.fruit{transform:translate(-50%,-60%) rotate(-45deg)}
+    .mug-x.candy{z-index:3}
+    .mug-x.candy.behind{z-index:2}
+
+    /* ── Page ─────────────────────────────────────────────────────── */
+    .page{position:relative;z-index:1;min-height:100vh;width:min(1120px,100% - 40px);margin:0 auto;display:flex;flex-direction:column}
+    header{padding:24px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+    header img{width:26px;height:auto;display:block}
+    header a{text-decoration:none;color:var(--cream-dim);background:var(--roast);padding:4px 0}
     header a:hover{color:var(--cream)}
 
-    main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px 0 72px}
-    .wordmark{width:min(300px,64vw);height:auto;display:block}
-    h1{font-family:var(--body);font-weight:500;font-size:clamp(26px,4.6vw,38px);line-height:1.15;letter-spacing:-.01em;margin-top:40px}
-    .lede{margin-top:16px;font-size:17px;color:var(--cream-dim);max-width:460px}
-    .soon{margin-top:36px;font-size:14px}
-    .soon span{color:var(--cream-dim)}
+    main{flex:1;display:grid;grid-template-columns:1fr minmax(0,440px);gap:clamp(32px,6vw,88px);align-items:center;padding:24px 0 56px}
+    .intro{background:var(--roast);padding:28px 32px 32px;margin-left:-32px;border-radius:24px;max-width:520px}
+    .wordmark{width:min(220px,52vw);height:auto;display:block}
+    h1{font-weight:500;font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.015em;margin-top:28px}
+    .lede{margin-top:14px;font-size:17px;color:var(--cream-dim);max-width:420px}
 
-    ul{list-style:none;margin-top:56px;border-top:1px solid var(--cream-line)}
-    li{display:flex;gap:24px;padding:16px 0;border-bottom:1px solid var(--cream-line);font-size:15px}
-    li b{font-weight:500;min-width:120px}
-    li span{color:var(--cream-dim)}
+    .signup{margin-top:32px;display:flex;gap:8px;max-width:440px}
+    .signup input{flex:1;min-width:0;height:50px;border-radius:999px;border:1px solid var(--cream-line);background:var(--roast-2);padding:0 20px;font-size:16px;color:var(--cream)}
+    .signup input::placeholder{color:rgba(248,230,196,.42)}
+    .signup input:focus{outline:none;border-color:var(--cream-dim)}
+    .btn{height:50px;padding:0 22px;border:0;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;transition:transform .15s var(--ease),opacity .15s}
+    .btn:hover{opacity:.92}
+    .btn:active{transform:scale(.97)}
+    .btn[disabled]{opacity:.6;cursor:wait}
+    .form-note{margin-top:12px;font-size:13px;color:var(--cream-dim);max-width:440px;min-height:20px}
+    .form-note a{color:var(--cream)}
+    .form-note.is-error{color:#F4B3A9}
+    .form-note.is-done{color:var(--cream)}
+    .soon{margin-top:22px;font-size:13px;letter-spacing:.04em;color:var(--cream-dim)}
 
-    footer{padding:28px 0;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:13px;color:var(--cream-dim);border-top:1px solid var(--cream-line)}
+    /* ── Builder card ─────────────────────────────────────────────── */
+    .builder{background:var(--cream);color:var(--ink);border-radius:28px;padding:22px 22px 24px}
+    .builder-head{display:flex;justify-content:space-between;align-items:baseline}
+    .builder-head h2{font-size:16px;font-weight:700}
+    .shuffle{border:0;background:none;font-size:13px;font-weight:600;color:var(--ink-dim);cursor:pointer;padding:4px 2px}
+    .shuffle:hover{color:var(--ink)}
+    .stage{position:relative;height:220px;margin-top:8px;display:flex;align-items:flex-end;justify-content:center;border-bottom:5px solid rgba(42,24,15,.12)}
+    .stage .mug.pop{animation:pop .45s var(--ease)}
+    @keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+    .drink-name{position:absolute;left:0;top:4px;font-size:12px;font-weight:600;color:var(--ink-dim)}
+
+    .tabs{display:flex;gap:4px;margin-top:18px;padding:4px;background:rgba(42,24,15,.07);border-radius:999px}
+    .tab{flex:1;height:34px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:600;color:var(--ink-dim);cursor:pointer;transition:background .2s,color .2s}
+    .tab[aria-selected="true"]{background:var(--ink);color:var(--cream)}
+    .panel{margin-top:14px;min-height:112px}
+    .opts{display:flex;flex-wrap:wrap;gap:8px}
+    .opt{height:36px;padding:0 14px;border:1px solid var(--ink-line);border-radius:999px;background:none;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+    .opt:hover{border-color:rgba(42,24,15,.4)}
+    .opt[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+    .opt-group{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin:2px 0 8px}
+    .opt-group+.opts{margin-bottom:12px}
+    .shape{width:64px;height:58px;padding:6px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+    .shape .mug-body{background:var(--ink)}
+    .shape[aria-pressed="true"]{background:var(--ink)}
+    .shape[aria-pressed="true"] .mug-body{background:var(--cream)}
+    .swatch{width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--ink-line)}
+    .swatch[aria-pressed="true"]{border-color:var(--cream);outline:2px solid var(--ink);outline-offset:0}
+    .place{margin-top:18px;width:100%;background:var(--ink);color:var(--cream)}
+
+    footer{padding:22px 0 26px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:13px;color:var(--cream-dim)}
+    footer>*{background:var(--roast);padding:2px 0}
+    footer nav{display:flex;gap:20px}
     footer a{text-decoration:none}
     footer a:hover{color:var(--cream)}
-    .foot-links{display:flex;gap:20px}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+    @media (max-width:880px){
+      main{grid-template-columns:1fr;gap:28px;padding-top:8px}
+      .intro{margin-left:0;padding:22px 20px 26px}
+      .builder{max-width:520px;width:100%}
+    }
     @media (max-width:480px){
-      li{flex-direction:column;gap:2px}
-      li b{min-width:0}
+      .signup{flex-direction:column}
+      .signup input{flex:none}
+      .btn{width:100%}
+      .stage{height:190px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .shelf-track{animation:none}
+      .stage .mug.pop{animation:none}
     }
   </style>
 </head>
 <body>
+  <div class="shelves" aria-hidden="true"></div>
+
   <div class="page">
     <header>
       <img src="assets/mug-logo.png" alt="brew." />
@@ -64,22 +141,302 @@
     </header>
 
     <main>
-      <img class="wordmark" src="assets/brew-wordmark.png" alt="brew." />
-      <h1>Find your third space.</h1>
-      <p class="lede">Cafés worth staying in, ranked by real ratings and picked by people who go. Save the ones you want to try. Remember the ones you love.</p>
-      <p class="soon">Coming soon <span>· iPhone and Android</span></p>
+      <section class="intro">
+        <img class="wordmark" src="assets/brew-wordmark.png" alt="brew." />
+        <h1>Find your third space.</h1>
+        <p class="lede">Cafés worth staying in, ranked by real ratings and picked by people who go. Build your mug, put it on the shelf, and hear first when brew. opens.</p>
 
-      <ul>
-        <li><b>Discover</b><span>Popular, good food, and our own faves near you.</span></li>
-        <li><b>Save</b><span>Want to go, Been here, Favorites.</span></li>
-        <li><b>Review</b><span>Rate in cups and leave a note for the next person.</span></li>
-      </ul>
+        <form class="signup" id="signup" novalidate>
+          <label class="sr" for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
+          <button class="btn" type="submit" id="join">Get early access</button>
+        </form>
+        <p class="form-note" id="note" role="status">Your mug goes on the shelf with you. <a href="privacy/">Privacy</a></p>
+        <p class="soon">Coming soon · iPhone and Android</p>
+      </section>
+
+      <section class="builder" aria-labelledby="builder-title">
+        <div class="builder-head">
+          <h2 id="builder-title">Make your mug</h2>
+          <button class="shuffle" type="button" id="shuffle">Surprise me</button>
+        </div>
+        <div class="stage" id="stage"><span class="drink-name" id="drink-name"></span></div>
+
+        <div class="tabs" role="tablist" aria-label="Mug options">
+          <button class="tab" role="tab" id="tab-mug" aria-controls="panel" aria-selected="true" data-tab="mug">Mug</button>
+          <button class="tab" role="tab" id="tab-color" aria-controls="panel" aria-selected="false" data-tab="color">Color</button>
+          <button class="tab" role="tab" id="tab-drink" aria-controls="panel" aria-selected="false" data-tab="drink">Drink</button>
+          <button class="tab" role="tab" id="tab-extras" aria-controls="panel" aria-selected="false" data-tab="extras">Extras</button>
+        </div>
+        <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-mug"></div>
+        <button class="btn place" type="button" id="place">Put it on the shelf</button>
+      </section>
     </main>
 
     <footer>
       <span>© 2026 brew.</span>
-      <nav class="foot-links"><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="mailto:contact@brewspaces.com">Contact</a></nav>
+      <nav><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="mailto:contact@brewspaces.com">Contact</a></nav>
     </footer>
   </div>
+
+  <script>
+  // ── Options: same lists as the app (react/src/components/ProfileView.jsx)
+  // and the newsletter migration's mug_build_is_valid(). Keep all three in sync.
+  const MUGS = [
+    { key:'classic', label:'Classic', w:998, h:785, offsetX:16.03, opening:{left:7.11, top:8.66, width:53.7, height:12.36} },
+    { key:'matcha-bowl', label:'Matcha bowl', w:894, h:535, offsetX:-3.47, opening:{left:10.74, top:9.71, width:80.76, height:17.01}, foamScale:.78, foamLift:.5 },
+    { key:'round', label:'Round', w:911, h:750, offsetX:9.22, opening:{left:10.87, top:8.26, width:60.16, height:12.14} },
+    { key:'teacup', label:'Teacup', w:902, h:654, offsetX:5.38, opening:{left:10.43, top:12.38, width:68.85, height:11.31}, foamScale:.8126, foamLift:.5 },
+    { key:'layered', label:'Layered', w:937, h:724, offsetX:9.07, opening:{left:8.75, top:8.43, width:62.43, height:12.57}, foamScale:.8961 },
+    { key:'spiky', label:'Spiky', w:921, h:723, offsetX:7.98, opening:{left:9.34, top:8.44, width:65.58, height:11.9}, foamScale:.8532 },
+  ];
+  const COLORS = [
+    { hex:'#f8e6c4', label:'Cream' }, { hex:'#93c5e5', label:'Baby blue' }, { hex:'#f8c61a', label:'Sunny' },
+    { hex:'#ffd49a', label:'Peach' }, { hex:'#aa8078', label:'Rose clay' }, { hex:'#59372e', label:'Mocha' }, { hex:'#1e1e1e', label:'Black' },
+  ];
+  const DRINKS = {
+    Coffee: { 'Cold Brew':'#3B2418', 'Latte':'#B98A65', 'Cappuccino':'#DDBB98', 'Americano':'#5C3A2C', 'Mocha':'#4A2C1D' },
+    'Not coffee': { 'Matcha Latte':'#8CA86B', 'Chai':'#B87333', 'Hot Chocolate':'#8B5E3C', 'Herbal Tea':'#D0C860', 'Italian Soda':'#F3B78C', 'Refresher':'#F0A8BC' },
+  };
+  const DRINK_COLORS = Object.assign({}, ...Object.values(DRINKS));
+  const EXTRAS = [
+    { key:'whipped-cream', label:'Whipped cream' }, { key:'cold-foam', label:'Cold foam' }, { key:'sprinkles', label:'Sprinkles' },
+    { key:'drizzle', label:'Drizzle' }, { key:'fruit', label:'Strawberry' }, { key:'candy', label:'Candy cane' },
+  ];
+  const X = 'assets/extras/';
+  const SCALE = { whip:.95, fruit:.4, foam:.93, sprinkles:.55, drizzle:.5229 };
+  const CANDY = { left:.758, top:-.547, width:.394, drop:.15 };
+
+  // ── Mug renderer: a port of the app's MugIcon + MugExtras layering ──────
+  function el(tag, cls, style) { const n = document.createElement(tag); if (cls) n.className = cls; if (style) Object.assign(n.style, style); return n; }
+  function img(cls, src, style) { const n = el('img', 'mug-x ' + cls, style); n.src = src; n.alt = ''; n.decoding = 'async'; return n; }
+
+  function renderMug(build, box) {
+    const mug = MUGS.find(m => m.key === build.mugKey) || MUGS[0];
+    const o = mug.opening, ratio = mug.w / mug.h;
+    const w = ratio >= 1 ? box : box * ratio, h = ratio >= 1 ? box / ratio : box;
+    const wrap = el('span', 'mug', { width: box * 1.2 + 'px', height: box * 1.3 + 'px' });
+    const art = el('span', 'mug-art', { width: w + 'px', height: h + 'px', transform: `translateX(${mug.offsetX}%)` });
+    const drink = build.drink && DRINK_COLORS[build.drink];
+    if (drink) art.append(el('span', 'mug-fill', { left: o.left + '%', top: o.top + '%', width: o.width + '%', height: o.height + '%', background: drink }));
+    const src = `url(assets/mugs/${mug.key}.png)`;
+    art.append(el('span', 'mug-body', { background: build.mugColor || '#1e1e1e', WebkitMaskImage: src, maskImage: src }));
+
+    const adds = build.additions || [];
+    const has = k => adds.includes(k);
+    const last = keys => keys.reduce((best, k) => (adds.indexOf(k) > (best ? adds.indexOf(best) : -1) ? k : best), null);
+    const px = v => v * box / 112; // the app's foamLift is in px at a 112px box
+    const cx = o.left + o.width / 2;
+    const foamScale = mug.foamScale ?? SCALE.foam, lift = mug.foamLift ?? 0;
+    const whip = has('whipped-cream'), foam = has('cold-foam'), candy = has('candy');
+    const candyBehind = candy && (whip || foam);
+    const candyImg = () => img('candy' + (candyBehind ? ' behind' : ''), X + 'candy-cane.png', {
+      left: o.left + o.width * CANDY.left + '%',
+      top: o.top + o.width * (CANDY.top + (candyBehind ? 0 : CANDY.drop)) * ratio + '%',
+      width: o.width * CANDY.width + '%',
+    });
+    const surfaceTop = foam ? o.top : o.top + o.height / 2;
+    const surface = s => ({ left: cx + '%', top: surfaceTop + '%', width: o.width * s + '%',
+      transform: `translate(-50%,-50%)${foam && lift ? ` translateY(-${px(lift)}px)` : ''}` });
+
+    if (candyBehind) art.append(candyImg());
+    if (whip) {
+      const top = last(['sprinkles', 'drizzle']);
+      art.append(img('whip', X + (top === 'sprinkles' ? 'sprinkles-whip.png' : top === 'drizzle' ? 'drizzle-whip.png' : 'whipped-cream.png'),
+        { left: cx + '%', top: o.top + '%', width: o.width * SCALE.whip + '%' }));
+    }
+    if (foam) art.append(img('foam', X + 'cold-foam.png', { left: cx + '%', top: o.top + '%', width: o.width * foamScale + '%',
+      transform: `translate(-50%,-50.2%)${lift ? ` translateY(-${px(lift)}px)` : ''}` }));
+    if (has('drizzle') && !whip) art.append(img('drizzle', X + 'drizzle.png', surface(SCALE.drizzle)));
+    if (has('sprinkles') && !whip) art.append(img('sprinkles', X + 'sprinkles-rainbow.png', surface(SCALE.sprinkles)));
+    if (has('fruit')) {
+      const fw = o.width * SCALE.fruit;
+      art.append(img('fruit', X + 'strawberry.png', { left: o.left + fw / 2 + o.width * .08 + '%', top: o.top + '%', width: fw + '%' }));
+    }
+    if (candy && !candyBehind) art.append(candyImg());
+    wrap.append(art);
+    return wrap;
+  }
+
+  // ── Random mugs for the shelves until real ones load ────────────────────
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pick = a => a[Math.floor(rand() * a.length)];
+  function randomBuild() {
+    const pool = EXTRAS.map(e => e.key).filter(() => rand() < .22).slice(0, 2);
+    return { mugKey: pick(MUGS).key, mugColor: pick(COLORS).hex, drink: pick(Object.keys(DRINK_COLORS)), additions: pool };
+  }
+
+  // ── Shelves ─────────────────────────────────────────────────────────────
+  const shelvesEl = document.querySelector('.shelves');
+  const ROWS = 4;
+  let community = [];
+  let you = null;
+
+  function buildShelves() {
+    shelvesEl.textContent = '';
+    const box = Math.max(56, Math.min(92, innerHeight / ROWS * .48));
+    const perRow = Math.ceil(innerWidth / (box * 1.2 + 40)) + 2;
+    seed = 7;
+    const mugs = [...community];
+    while (mugs.length < perRow * ROWS) mugs.push(randomBuild());
+    for (let r = 0; r < ROWS; r++) {
+      const row = el('div', 'shelf');
+      const track = el('div', 'shelf-track');
+      track.style.setProperty('--dur', (110 + r * 22) + 's');
+      const items = mugs.slice(r * perRow, (r + 1) * perRow);
+      // Your mug goes on the top and bottom shelves, the ones the page content
+      // doesn't cover, a few slots apart so one is usually on screen.
+      if (you && (r === 0 || r === ROWS - 1)) {
+        const step = Math.max(3, Math.floor(items.length / 3));
+        for (let i = r === 0 ? 1 : 2; i < items.length; i += step + 1) items.splice(i, 0, you);
+      }
+      for (let copy = 0; copy < 2; copy++) {
+        items.forEach(b => {
+          const m = renderMug(b, box);
+          if (b === you) { m.classList.add('is-you'); const t = el('span', 'you-tag'); t.textContent = 'your mug'; m.append(t); }
+          track.append(m);
+        });
+      }
+      row.append(track);
+      shelvesEl.append(row);
+    }
+  }
+
+  // ── Builder ─────────────────────────────────────────────────────────────
+  const state = { mugKey: 'round', mugColor: '#93c5e5', drink: 'Latte', additions: ['whipped-cream'] };
+  const stage = document.getElementById('stage');
+  const panel = document.getElementById('panel');
+  const drinkName = document.getElementById('drink-name');
+  let tab = 'mug';
+
+  function drawPreview(pop) {
+    stage.querySelector('.mug')?.remove();
+    const m = renderMug(state, innerWidth < 480 ? 130 : 150);
+    if (pop) m.classList.add('pop');
+    stage.append(m);
+    drinkName.textContent = [state.drink, ...state.additions.map(k => EXTRAS.find(e => e.key === k).label.toLowerCase())].join(' · ');
+  }
+
+  function optButton(label, pressed, onClick, cls = 'opt') {
+    const b = el('button', cls); b.type = 'button'; b.setAttribute('aria-pressed', pressed); b.addEventListener('click', onClick);
+    if (label) b.textContent = label;
+    return b;
+  }
+
+  function drawPanel() {
+    panel.textContent = '';
+    panel.setAttribute('aria-labelledby', 'tab-' + tab);
+    const opts = el('div', 'opts');
+    if (tab === 'mug') {
+      MUGS.forEach(m => {
+        const b = optButton('', state.mugKey === m.key, () => set({ mugKey: m.key }), 'opt shape');
+        b.setAttribute('aria-label', m.label);
+        const ratio = m.w / m.h, s = 44;
+        const art = el('span', 'mug-art', { width: (ratio >= 1 ? s : s * ratio) + 'px', height: (ratio >= 1 ? s / ratio : s) + 'px' });
+        const src = `url(assets/mugs/${m.key}.png)`;
+        art.append(el('span', 'mug-body', { WebkitMaskImage: src, maskImage: src }));
+        b.append(art);
+        opts.append(b);
+      });
+      panel.append(opts);
+    } else if (tab === 'color') {
+      COLORS.forEach(c => {
+        const b = optButton('', state.mugColor === c.hex, () => set({ mugColor: c.hex }), 'opt swatch');
+        b.style.background = c.hex; b.setAttribute('aria-label', c.label); b.title = c.label;
+        opts.append(b);
+      });
+      panel.append(opts);
+    } else if (tab === 'drink') {
+      Object.entries(DRINKS).forEach(([group, drinks]) => {
+        const g = el('p', 'opt-group'); g.textContent = group;
+        const o = el('div', 'opts');
+        Object.keys(drinks).forEach(d => o.append(optButton(d, state.drink === d, () => set({ drink: d }))));
+        panel.append(g, o);
+      });
+    } else {
+      EXTRAS.forEach(e => opts.append(optButton(e.label, state.additions.includes(e.key), () => {
+        const on = state.additions.includes(e.key);
+        set({ additions: on ? state.additions.filter(k => k !== e.key) : [...state.additions, e.key] });
+      })));
+      panel.append(opts);
+    }
+  }
+
+  function set(patch) {
+    Object.assign(state, patch);
+    drawPreview(true);
+    drawPanel();
+    try { localStorage.setItem('brew_site_mug', JSON.stringify(state)); } catch {}
+  }
+
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    tab = t.dataset.tab;
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+    drawPanel();
+  }));
+  document.getElementById('shuffle').addEventListener('click', () => {
+    seed = Date.now() % 2147483646 + 1;
+    const b = randomBuild();
+    set({ ...b, additions: b.additions.length ? b.additions : [pick(EXTRAS).key] });
+  });
+  document.getElementById('place').addEventListener('click', () => {
+    you = { ...state, additions: [...state.additions] };
+    buildShelves();
+    document.getElementById('email').focus({ preventScroll: true });
+    setNote('Your mug is on the shelf. Add your email to keep it there for launch.');
+  });
+
+  // ── Newsletter ──────────────────────────────────────────────────────────
+  // Public (publishable) key: safe in the page. The table is insert-only for
+  // visitors; see supabase/migrations/20261225120000_newsletter.sql.
+  const SB_URL = 'https://vjzydbgvtoaborfrxgvq.supabase.co';
+  const SB_KEY = 'sb_publishable_3xepM1W_rALgYHgojug7rA_swjSAGfA';
+  const sb = (path, body) => fetch(SB_URL + path, {
+    method: 'POST',
+    headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(body),
+  });
+  const note = document.getElementById('note');
+  function setNote(text, kind) { note.textContent = text; note.className = 'form-note' + (kind ? ' is-' + kind : ''); }
+
+  document.getElementById('signup').addEventListener('submit', async e => {
+    e.preventDefault();
+    const input = document.getElementById('email'), btn = document.getElementById('join');
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setNote('Enter a valid email address.', 'error'); input.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Joining…';
+    const mug = { ...state, additions: [...state.additions] };
+    try {
+      const res = await sb('/rest/v1/newsletter_signups', { email, mug, source: 'site' });
+      if (res.ok || res.status === 409) {
+        you = mug; buildShelves();
+        input.value = '';
+        setNote(res.status === 409 ? 'You’re already on the list. Your mug is on the shelf.' : 'You’re on the list. Your mug is on the shelf.', 'done');
+        btn.textContent = 'Joined';
+        return;
+      }
+      const err = await res.json().catch(() => ({}));
+      setNote(err.hint === 'rate_limited' ? 'Too many tries from here. Try again in a bit.' : 'That didn’t work. Try again in a moment.', 'error');
+    } catch {
+      setNote('Couldn’t reach us. Check your connection and try again.', 'error');
+    }
+    btn.disabled = false; btn.textContent = 'Get early access';
+  });
+
+  // ── Start ───────────────────────────────────────────────────────────────
+  try { const saved = JSON.parse(localStorage.getItem('brew_site_mug')); if (saved && MUGS.some(m => m.key === saved.mugKey)) Object.assign(state, saved); } catch {}
+  drawPreview(false);
+  drawPanel();
+  buildShelves();
+  let resizeTimer;
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { buildShelves(); drawPreview(false); }, 200); });
+
+  // Real visitors' mugs (no emails) replace some of the random ones.
+  sb('/rest/v1/rpc/shelf_mugs', { p_limit: 60 })
+    .then(r => (r.ok ? r.json() : []))
+    .then(list => { if (Array.isArray(list) && list.length) { community = list.filter(b => b && MUGS.some(m => m.key === b.mugKey)); buildShelves(); } })
+    .catch(() => {});
+  </script>
 </body>
 </html>
