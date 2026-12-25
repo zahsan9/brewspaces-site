@@ -1,0 +1,34 @@
+/* Shared by /privacy and /terms. Same flat colors and fonts as index.html. */
+:root{
+  --roast:#3B2418; --cream:#F8E6C4;
+  --cream-dim:rgba(248,230,196,.68); --cream-line:rgba(248,230,196,.16);
+  --display:'Momo Trust Display',-apple-system,'Helvetica Neue',sans-serif;
+  --body:'Maven Pro',-apple-system,'Helvetica Neue',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--roast);color:var(--cream);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--cream-dim)}
+a:focus-visible{outline:1.5px solid var(--cream);outline-offset:4px}
+
+.page{width:min(680px,100% - 48px);margin:0 auto}
+header{padding:28px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--cream-dim)}
+header img{width:26px;height:auto;display:block}
+header a{text-decoration:none}
+header a:hover{color:var(--cream)}
+
+main{padding:32px 0 72px}
+h1{font-weight:500;font-size:clamp(28px,5vw,38px);line-height:1.15;letter-spacing:-.01em}
+.updated{margin-top:10px;font-size:14px;color:var(--cream-dim)}
+.summary{margin-top:32px;padding:20px 0;border-top:1px solid var(--cream-line);border-bottom:1px solid var(--cream-line);font-size:16px}
+h2{margin-top:44px;font-weight:600;font-size:19px;line-height:1.3}
+h3{margin-top:22px;font-weight:600;font-size:16px}
+p,li{font-size:16px;color:var(--cream-dim);max-width:62ch}
+h2+p,h3+p,p+p,p+ul,ul+p{margin-top:12px}
+ul{margin-top:12px;padding-left:20px}
+li+li{margin-top:6px}
+strong{color:var(--cream);font-weight:600}
+
+footer{padding:28px 0;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:13px;color:var(--cream-dim);border-top:1px solid var(--cream-line)}
+footer nav{display:flex;gap:20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--cream)}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>brew. · Find your third space</title>
+  <meta name="description" content="brew. helps you find cafés worth staying in. Coming soon to iPhone and Android." />
+  <meta property="og:title" content="brew. · Find your third space" />
+  <meta property="og:description" content="Find cafés worth staying in. Coming soon to iPhone and Android." />
+  <meta property="og:url" content="https://brewspaces.com/" />
+  <meta name="theme-color" content="#3B2418" />
+  <link rel="icon" type="image/png" href="assets/mug-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Maven+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Flat colors from the app (react/src/index.css). No gradients, glows or shadows. */
+    :root{
+      --roast:#3B2418; --cream:#F8E6C4;
+      --cream-dim:rgba(248,230,196,.62); --cream-line:rgba(248,230,196,.16);
+      --display:'Momo Trust Display',-apple-system,'Helvetica Neue',sans-serif;
+      --body:'Maven Pro',-apple-system,'Helvetica Neue',sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{background:var(--roast);color:var(--cream);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+    a{color:inherit}
+    a:focus-visible{outline:1.5px solid var(--cream);outline-offset:4px}
+
+    .page{flex:1;width:min(640px,100% - 48px);margin:0 auto;display:flex;flex-direction:column}
+    header{padding:28px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--cream-dim)}
+    header img{width:26px;height:auto}
+    header a{text-decoration:none}
+    header a:hover{color:var(--cream)}
+
+    main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px 0 72px}
+    .wordmark{width:min(300px,64vw);height:auto;display:block}
+    h1{font-family:var(--body);font-weight:500;font-size:clamp(26px,4.6vw,38px);line-height:1.15;letter-spacing:-.01em;margin-top:40px}
+    .lede{margin-top:16px;font-size:17px;color:var(--cream-dim);max-width:460px}
+    .soon{margin-top:36px;font-size:14px}
+    .soon span{color:var(--cream-dim)}
+
+    ul{list-style:none;margin-top:56px;border-top:1px solid var(--cream-line)}
+    li{display:flex;gap:24px;padding:16px 0;border-bottom:1px solid var(--cream-line);font-size:15px}
+    li b{font-weight:500;min-width:120px}
+    li span{color:var(--cream-dim)}
+
+    footer{padding:28px 0;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:13px;color:var(--cream-dim);border-top:1px solid var(--cream-line)}
+    footer a{text-decoration:none}
+    footer a:hover{color:var(--cream)}
+    .foot-links{display:flex;gap:20px}
+
+    @media (max-width:480px){
+      li{flex-direction:column;gap:2px}
+      li b{min-width:0}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <img src="assets/mug-logo.png" alt="brew." />
+      <a href="mailto:contact@brewspaces.com">contact@brewspaces.com</a>
+    </header>
+
+    <main>
+      <img class="wordmark" src="assets/brew-wordmark.png" alt="brew." />
+      <h1>Find your third space.</h1>
+      <p class="lede">Cafés worth staying in, ranked by real ratings and picked by people who go. Save the ones you want to try. Remember the ones you love.</p>
+      <p class="soon">Coming soon <span>· iPhone and Android</span></p>
+
+      <ul>
+        <li><b>Discover</b><span>Popular, good food, and our own faves near you.</span></li>
+        <li><b>Save</b><span>Want to go, Been here, Favorites.</span></li>
+        <li><b>Review</b><span>Rate in cups and leave a note for the next person.</span></li>
+      </ul>
+    </main>
+
+    <footer>
+      <span>© 2026 brew.</span>
+      <nav class="foot-links"><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="mailto:contact@brewspaces.com">Contact</a></nav>
+    </footer>
+  </div>
+</body>
+</html>
